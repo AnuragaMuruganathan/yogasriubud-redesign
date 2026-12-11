@@ -1,0 +1,29 @@
+{
+  "site": "yogasriubud",
+  "originalUrl": "https://yogasriubud.com/",
+  "originalDomain": "yogasriubud.com",
+  "siteType": "single-page",
+  "industry": "hotel-yoga",
+  "autoDeploy": false,
+  "homePageLocked": false,
+  "fonts": { "logoFont": "Poppins", "allowed": ["Poppins"], "maxFamilies": 1 },
+  "colours": { "brand": ["#233C45", "#4A7876"], "maxBrandColours": 2 },
+  "header": { "behaviour": "sticky", "navMinPx": 16 },
+  "layout": {
+    "maxSideMarginPx": 64, "maxSectionPaddingPx": 96, "maxFooterVh": 0.4,
+    "footerFitsWithLastSection": true, "sectionsFitOneScreen": "single-page", "exemptSelectors": []
+  },
+  "content": { "copy": "short", "allowEyebrows": false, "allowNumberLabels": false },
+  "motion": { "scrollAnimations": "rich", "allowPinnedSections": false, "allowCursorEffects": false, "heroVideoControls": false },
+  "images": { "allowGeneratedImages": false },
+  "design": {
+    "primary": "#41 Soft Minimalism", "supporting": [],
+    "layout": ["#27 Bento Grid"], "interaction": ["#71 Micro-interaction-Driven UI", "#72 Scroll-Triggered Animation"]
+  },
+  "notes": [
+    "User rule: spacing between tiles/sections max 5px -> 5px bento seams, sections edge to edge.",
+    "No play/pause buttons, no slide numbers/counters.",
+    "Prices: room pages + home say Rp620,000 / Rp1,240,000; the /rooms listing says Rp399,000 / Rp499,000. Using the room-page prices; flagged to user.",
+    "Beach amenity and Bali 85 Beach Inn text/video are template leftovers from another property: dropped."
+  ]
+}

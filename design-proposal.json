@@ -1,0 +1,13 @@
+{
+  "site": "yogasriubud",
+  "industry": "hotel-yoga",
+  "style": { "primary": "#41 Soft Minimalism", "supporting": [], "layout": ["#27 Bento Grid"], "interaction": ["#71 Micro-interaction-Driven UI"] },
+  "fonts": ["Poppins"],
+  "palette": ["#233C45", "#4A7876", "#F3EEE6"],
+  "hero": "5px-seam bento mosaic: crossfading pool slideshow tile left, deep-teal title tile right, petal-masked lamp photo + price tile under it",
+  "sections": ["bento hero mosaic", "about mosaic with tinted original amenity icons", "room switcher with self-cycling photo mosaic", "experience bento with caption strips", "living gallery mosaic + lightbox", "contact trio: details, map, house rules", "one-band deep teal footer"],
+  "motifs": ["lotus petal silhouette from the logo used as an image mask", "faint lotus mark from the logo inside deep-teal tiles"],
+  "components": ["BentoMosaic", "PetalMask", "RoomSwitcher", "LivingGallery", "Lightbox", "FooterHeight"],
+  "header": "sticky cream bar, full logo left, menu with sliding active indicator, Book now pill",
+  "footer": "compact deep teal band, logo badge, menu, contact"
+}

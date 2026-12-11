@@ -1,0 +1,832 @@
+{
+ "hotel-pool": {
+  "w": 1000,
+  "h": 667,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/hotel-pool-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/hotel-pool-960.webp"
+   },
+   {
+    "w": 1000,
+    "src": "/img/hotel-pool-1000.webp"
+   }
+  ]
+ },
+ "courtyard-pool": {
+  "w": 1000,
+  "h": 667,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/courtyard-pool-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/courtyard-pool-960.webp"
+   },
+   {
+    "w": 1000,
+    "src": "/img/courtyard-pool-1000.webp"
+   }
+  ]
+ },
+ "villa-bedroom-wood": {
+  "w": 1000,
+  "h": 667,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-bedroom-wood-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-bedroom-wood-960.webp"
+   },
+   {
+    "w": 1000,
+    "src": "/img/villa-bedroom-wood-1000.webp"
+   }
+  ]
+ },
+ "villa-garden-pool": {
+  "w": 1000,
+  "h": 667,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-garden-pool-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-garden-pool-960.webp"
+   },
+   {
+    "w": 1000,
+    "src": "/img/villa-garden-pool-1000.webp"
+   }
+  ]
+ },
+ "villa-pool-terrace": {
+  "w": 1000,
+  "h": 667,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-pool-terrace-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-pool-terrace-960.webp"
+   },
+   {
+    "w": 1000,
+    "src": "/img/villa-pool-terrace-1000.webp"
+   }
+  ]
+ },
+ "villa-joglo-pool": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-joglo-pool-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-joglo-pool-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/villa-joglo-pool-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/villa-joglo-pool-1600.webp"
+   }
+  ]
+ },
+ "villa-pool-day": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-pool-day-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-pool-day-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/villa-pool-day-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/villa-pool-day-1600.webp"
+   }
+  ]
+ },
+ "flower-pool": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/flower-pool-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/flower-pool-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/flower-pool-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/flower-pool-1600.webp"
+   }
+  ]
+ },
+ "flower-pool-2": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/flower-pool-2-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/flower-pool-2-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/flower-pool-2-1280.webp"
+   }
+  ]
+ },
+ "balcony-view": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/balcony-view-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/balcony-view-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/balcony-view-1280.webp"
+   }
+  ]
+ },
+ "rattan-lamps": {
+  "w": 1752,
+  "h": 1168,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/rattan-lamps-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/rattan-lamps-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/rattan-lamps-1280.webp"
+   }
+  ]
+ },
+ "double-1": {
+  "w": 1752,
+  "h": 1168,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/double-1-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/double-1-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/double-1-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/double-1-1600.webp"
+   }
+  ]
+ },
+ "double-2": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/double-2-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/double-2-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/double-2-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/double-2-1600.webp"
+   }
+  ]
+ },
+ "double-3": {
+  "w": 1748,
+  "h": 1165,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/double-3-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/double-3-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/double-3-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/double-3-1600.webp"
+   }
+  ]
+ },
+ "double-4": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/double-4-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/double-4-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/double-4-1280.webp"
+   }
+  ]
+ },
+ "double-5": {
+  "w": 1752,
+  "h": 1168,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/double-5-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/double-5-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/double-5-1280.webp"
+   }
+  ]
+ },
+ "twin-1": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/twin-1-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/twin-1-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/twin-1-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/twin-1-1600.webp"
+   }
+  ]
+ },
+ "twin-2": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/twin-2-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/twin-2-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/twin-2-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/twin-2-1600.webp"
+   }
+  ]
+ },
+ "twin-3": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/twin-3-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/twin-3-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/twin-3-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/twin-3-1600.webp"
+   }
+  ]
+ },
+ "twin-4": {
+  "w": 1748,
+  "h": 1166,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/twin-4-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/twin-4-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/twin-4-1280.webp"
+   }
+  ]
+ },
+ "twin-5": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/twin-5-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/twin-5-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/twin-5-1280.webp"
+   }
+  ]
+ },
+ "villa-1": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-1-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-1-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/villa-1-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/villa-1-1600.webp"
+   }
+  ]
+ },
+ "villa-2": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-2-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-2-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/villa-2-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/villa-2-1600.webp"
+   }
+  ]
+ },
+ "villa-3": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-3-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-3-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/villa-3-1280.webp"
+   }
+  ]
+ },
+ "villa-4": {
+  "w": 1752,
+  "h": 1168,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-4-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-4-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/villa-4-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/villa-4-1600.webp"
+   }
+  ]
+ },
+ "villa-5": {
+  "w": 1740,
+  "h": 1160,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/villa-5-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/villa-5-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/villa-5-1280.webp"
+   }
+  ]
+ },
+ "spa": {
+  "w": 2560,
+  "h": 1707,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/spa-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/spa-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/spa-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/spa-1600.webp"
+   }
+  ]
+ },
+ "restaurant": {
+  "w": 1458,
+  "h": 976,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/restaurant-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/restaurant-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/restaurant-1280.webp"
+   }
+  ]
+ },
+ "flower-bath": {
+  "w": 1694,
+  "h": 1130,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/flower-bath-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/flower-bath-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/flower-bath-1280.webp"
+   }
+  ]
+ },
+ "g-swans": {
+  "w": 1752,
+  "h": 1168,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-swans-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-swans-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-swans-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-swans-1600.webp"
+   }
+  ]
+ },
+ "g-kettle": {
+  "w": 1752,
+  "h": 1168,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-kettle-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-kettle-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-kettle-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-kettle-1600.webp"
+   }
+  ]
+ },
+ "g-villa-lounge": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-lounge-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-lounge-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-villa-lounge-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-villa-lounge-1600.webp"
+   }
+  ]
+ },
+ "g-villa-living": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-living-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-living-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-villa-living-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-villa-living-1600.webp"
+   }
+  ]
+ },
+ "g-villa-pool-dining": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-pool-dining-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-pool-dining-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-villa-pool-dining-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-villa-pool-dining-1600.webp"
+   }
+  ]
+ },
+ "g-villa-shower": {
+  "w": 1168,
+  "h": 1752,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-shower-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-shower-960.webp"
+   },
+   {
+    "w": 1168,
+    "src": "/img/g-villa-shower-1168.webp"
+   }
+  ]
+ },
+ "g-villa-bath-niche": {
+  "w": 1168,
+  "h": 1752,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-bath-niche-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-bath-niche-960.webp"
+   },
+   {
+    "w": 1168,
+    "src": "/img/g-villa-bath-niche-1168.webp"
+   }
+  ]
+ },
+ "g-villa-vanity": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-vanity-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-vanity-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-villa-vanity-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-villa-vanity-1600.webp"
+   }
+  ]
+ },
+ "g-villa-bed-garden": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-bed-garden-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-bed-garden-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-villa-bed-garden-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-villa-bed-garden-1600.webp"
+   }
+  ]
+ },
+ "g-villa-roses": {
+  "w": 1752,
+  "h": 1168,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-roses-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-roses-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-villa-roses-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-villa-roses-1600.webp"
+   }
+  ]
+ },
+ "g-amenities": {
+  "w": 1737,
+  "h": 1158,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-amenities-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-amenities-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-amenities-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-amenities-1600.webp"
+   }
+  ]
+ },
+ "g-villa-bed-wood": {
+  "w": 1750,
+  "h": 1167,
+  "variants": [
+   {
+    "w": 640,
+    "src": "/img/g-villa-bed-wood-640.webp"
+   },
+   {
+    "w": 960,
+    "src": "/img/g-villa-bed-wood-960.webp"
+   },
+   {
+    "w": 1280,
+    "src": "/img/g-villa-bed-wood-1280.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/img/g-villa-bed-wood-1600.webp"
+   }
+  ]
+ }
+}

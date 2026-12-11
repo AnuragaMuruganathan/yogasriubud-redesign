@@ -1,26 +1,532 @@
 @import "tailwindcss";
 
+/* ---------- Tokens (brand = the two teals of the Yoga Sri logo) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #233c45;        /* deep teal, logo lotus */
+  --ink-2: #1c323a;
+  --sage: #4a7876;       /* logo petal teal, deepened for AA white text */
+  --sage-soft: #dfe8e5;
+  --cream: #f1ece3;      /* page + 5px seams */
+  --ivory: #fbf8f3;      /* light tiles */
+  --sand: #e8dfd1;
+  --text: #233c45;
+  --muted: #55666b;
+
+  --seam: 5px;
+  --radius: 14px;
+  --pad: clamp(18px, 1.2vw + 1vh, 34px);
+  --header-h: 80px;
+  --footer-h: 150px;     /* overwritten with the real height by <FooterHeight/> */
+  --nav-size: 17px;      /* header menu = footer links */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 767px) {
+  :root { --header-h: 68px; --radius: 12px; }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins);
+  --color-ink: var(--ink);
+  --color-sage: var(--sage);
+  --color-cream: var(--cream);
+  --color-ivory: var(--ivory);
+  --color-muted: var(--muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-padding-top: var(--header-h);
+  background: var(--cream);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: var(--sage); color: #fff; }
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+/* ---------- Section frames: edge to edge, one 5px seam ---------- */
+.frame {
+  position: relative;
+  padding: var(--seam) var(--seam) 0;
+  overflow: clip;
+  scroll-margin-top: var(--header-h);
+}
+.frame--last { padding-bottom: var(--seam); }
+.bento {
+  display: grid;
+  gap: var(--seam);
+  height: 100%;
+}
+.tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ivory);
+  isolation: isolate;
+}
+.tile--ink { background: var(--ink); color: var(--ivory); }
+.tile--sage { background: var(--sage); color: #fff; }
+.tile--sand { background: var(--sand); }
+.tile--pad { padding: var(--pad); }
+
+/* Desktop & laptop: every section is exactly one screen under the sticky header */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .frame { height: calc(100svh - var(--header-h)); }
+  .frame--last { height: calc(100svh - var(--header-h) - var(--footer-h)); }
+}
+
+/* ---------- Media ---------- */
+.img-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+.media { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.media .pl { position: absolute; inset: -7% 0; will-change: transform; }
+.tile-link:hover .img-cover,
+.tile-link:focus-visible .img-cover { transform: scale(1.04); }
+
+.petal {
+  -webkit-mask: url(/petal.svg) no-repeat center / 100% 100%;
+  mask: url(/petal.svg) no-repeat center / 100% 100%;
+}
+.lotus::after {
+  content: "";
+  position: absolute;
+  right: -7%;
+  bottom: -14%;
+  width: min(46%, 300px);
+  aspect-ratio: 396 / 300;
+  background: currentColor;
+  -webkit-mask: url(/lotus-mark.webp) no-repeat center / contain;
+  mask: url(/lotus-mark.webp) no-repeat center / contain;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: -1;
+}
+.icon-mask {
+  display: inline-block;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icon) no-repeat center / contain;
+  mask: var(--icon) no-repeat center / contain;
+}
+
+/* ---------- Type (Poppins only: the logo's geometric sans) ---------- */
+.t-hero {
+  font-size: clamp(36px, 2.4vw + 3.6vh, 84px);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-size: clamp(26px, 1vw + 2.4vh, 48px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t-h3 {
+  font-size: clamp(17px, 0.4vw + 1vh, 22px);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.t-lead {
+  font-size: clamp(15px, 0.25vw + 0.9vh, 18px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.t-body { font-size: 15px; line-height: 1.55; }
+.t-small { font-size: 14px; line-height: 1.45; }
+.muted { color: var(--muted); }
+.on-dark-muted { color: rgb(251 248 243 / 0.78); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn .arr { transition: transform 300ms var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn-ink { background: var(--ink); color: var(--ivory); }
+.btn-ink:hover { background: var(--sage); }
+.btn-light { background: var(--ivory); color: var(--ink); }
+.btn-light:hover { background: var(--sage-soft); }
+.btn-line { border: 1px solid currentColor; }
+.btn-line:hover { background: rgb(255 255 255 / 0.12); }
+.btn-line-ink { border: 1px solid rgb(35 60 69 / 0.35); color: var(--ink); }
+.btn-line-ink:hover { border-color: var(--ink); background: rgb(35 60 69 / 0.05); }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.link-arrow .arr { transition: transform 300ms var(--ease); }
+.tile-link:hover .link-arrow .arr,
+.link-arrow:hover .arr { transform: translateX(4px); }
+
+/* Reveal: final layout is always reserved; GSAP only animates opacity/transform */
+@media (prefers-reduced-motion: reduce) {
+  .img-cover { transition: none; }
+}
+
+
+}
+
+/* ---------- Hero text entrance (CSS so it runs before hydration) ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 900ms var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+
+.lotus--lg::after { width: min(78%, 360px); right: -12%; bottom: -10%; opacity: 0.09; }
+
+/* =====================================================================
+   Section grids. Mobile first; desktop areas from 1024px.
+   ===================================================================== */
+.hero-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "slides slides" "title title" "petal price"; }
+.hero-slides { grid-area: slides; } .hero-title { grid-area: title; } .hero-petal { grid-area: petal; } .hero-price { grid-area: price; }
+
+.about-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "text text" "img img" "side pic" "amen amen"; }
+.about-img { grid-area: img; } .about-text { grid-area: text; } .about-side { grid-area: side; } .about-amen { grid-area: amen; } .about-pic { grid-area: pic; }
+
+.rooms-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "list list" "main main" "side side2"; }
+.rooms-list { grid-area: list; } .rooms-main { grid-area: main; } .rooms-side { grid-area: side; } .rooms-side2 { grid-area: side2; }
+
+.exp-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "yoga" "spa" "pool" "food" "bath"; }
+.exp-intro { grid-area: intro; } .exp-yoga { grid-area: yoga; } .exp-spa { grid-area: spa; } .exp-pool { grid-area: pool; } .exp-food { grid-area: food; } .exp-bath { grid-area: bath; }
+
+.gallery-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "g5 g5" "g1 g1" "g2 g4" "g3 g3" "g6 g7" "g8 g8" "g9 g10"; }
+.g1 { grid-area: g1; } .g2 { grid-area: g2; } .g3 { grid-area: g3; } .g4 { grid-area: g4; } .g5 { grid-area: g5; }
+.g6 { grid-area: g6; } .g7 { grid-area: g7; } .g8 { grid-area: g8; } .g9 { grid-area: g9; } .g10 { grid-area: g10; }
+
+.contact-grid { grid-template-columns: 1fr; grid-template-areas: "info" "rules" "pic" "map"; }
+.contact-info { grid-area: info; } .contact-map { grid-area: map; } .contact-rules { grid-area: rules; } .contact-pic { grid-area: pic; }
+
+@media (min-width: 640px) {
+  .exp-grid { grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "intro yoga yoga" "spa pool food" "spa bath bath"; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); grid-template-areas: "g5 g5 g2" "g1 g1 g4" "g3 g3 g4" "g6 g7 g9" "g8 g8 g10"; }
+  .contact-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "info info" "rules pic" "map map"; }
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.5fr 0.52fr 0.52fr;
+    grid-template-rows: 1.2fr 1fr;
+    grid-template-areas: "slides title title" "slides petal price";
+  }
+  .about-grid {
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: minmax(min-content, 0.8fr) 1fr;
+    grid-template-areas:
+      "img img img img text text text text text side side side"
+      "img img img img amen amen amen amen amen pic pic pic";
+  }
+  .rooms-grid {
+    grid-template-columns: 1.05fr 1fr 1fr;
+    grid-template-rows: 1.35fr 1fr;
+    grid-template-areas: "list main main" "list side side2";
+  }
+  .exp-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: "intro yoga yoga spa" "pool food bath spa";
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas:
+      "g1 g1 g2 g3 g3 g4"
+      "g1 g1 g5 g5 g6 g4"
+      "g7 g8 g8 g9 g10 g10";
+  }
+  .contact-grid {
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: minmax(min-content, 1.1fr) minmax(min-content, 1fr);
+    grid-template-areas:
+      "info info info info info info map map map map map map"
+      "rules rules rules pic pic pic map map map map map map";
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Flowing layout (phones, tablets, short laptop screens): tiles get real heights */
+@media not all and (min-width: 1024px) and (min-height: 600px) {
+  .bento { height: auto; grid-auto-rows: auto; }
+  .bento > .tile { min-height: 220px; }
+  .hero-title, .about-text, .rooms-list, .exp-intro, .g5, .contact-info, .contact-rules, .about-amen, .hero-price { min-height: 0; }
+  .hero-slides { min-height: min(58svh, 520px); }
+  .hero-petal { min-height: 210px; }
+  .about-img { min-height: min(72vw, 460px); }
+  .rooms-main { min-height: min(66vw, 460px); }
+  .rooms-side, .rooms-side2 { min-height: min(40vw, 300px); }
+  .exp-card { min-height: 320px; }
+  .gallery-grid > .tile { min-height: clamp(150px, 30vw, 260px); }
+  .gallery-grid > .g5 { min-height: 0; }
+  .contact-map { min-height: 300px; }
 }
+@media (max-width: 639px) {
+  .gallery-grid > .tile { min-height: 44vw; }
+  .gallery-grid > .g1, .gallery-grid > .g3, .gallery-grid > .g8 { min-height: 60vw; }
+  .exp-card { min-height: 340px; }
+  .contact-pic { min-height: 56vw; }
+}
+
+/* ---------- Audit fixes ---------- */
+a, button, [role="tab"] { touch-action: manipulation; }
+section[tabindex="-1"]:focus, main:focus { outline: none; }
+.skip-link {
+  position: fixed;
+  left: var(--seam);
+  top: var(--seam);
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform 200ms var(--ease);
+}
+.skip-link:focus-visible { transform: none; }
+
+/* Large screens (1700px+ wide and tall): scale text up so tiles stay filled */
+@media (min-width: 1700px) and (min-height: 950px) {
+  :root { --nav-size: 18px; }
+  .t-body { font-size: 17px; }
+  .t-small { font-size: 15.5px; }
+  .t-lead { font-size: 20px; }
+  .btn { min-height: 52px; padding: 0 26px; font-size: 16.5px; }
+  .link-arrow { font-size: 16.5px; }
+  .contact-rules .t-h3 { font-size: 30px; }
+  .contact-rules li { font-size: 18px; }
+  .contact-rules ul { gap: 14px; }
+  .contact-info .t-body { font-size: 19px; }
+}
+
+/* =====================================================================
+   Ambient motion (CSS only, transform/opacity, compositor thread).
+   Stays inside its tile; paused off screen ([data-still]); removed for reduced motion.
+   ===================================================================== */
+
+/* Hero: lotus petals drifting up behind the title */
+.amb-layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; container-type: size; }
+.amb-petal {
+  position: absolute;
+  top: 100%;
+  aspect-ratio: 5 / 6;
+  background: currentColor;
+  opacity: 0;
+  -webkit-mask: url(/leaf.svg) no-repeat center / contain;
+  mask: url(/leaf.svg) no-repeat center / contain;
+  animation: petal-rise var(--d) linear var(--dl) infinite;
+}
+@keyframes petal-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  12% { opacity: 0.26; }
+  50% { transform: translate3d(var(--sway), -62cqh, 0) rotate(var(--r)); }
+  85% { opacity: 0.26; }
+  100% { opacity: 0; transform: translate3d(0, -128cqh, 0) rotate(calc(var(--r) * 2)); }
+}
+
+/* Lotus watermarks breathe */
+.lotus::after { transform-origin: 55% 70%; animation: lotus-breathe 16s ease-in-out infinite alternate; }
+@keyframes lotus-breathe {
+  from { transform: rotate(-4deg) scale(1); }
+  to { transform: rotate(4deg) scale(1.07); }
+}
+
+/* Still photos drift slowly (Ken Burns). Uses the individual scale/translate
+   properties so it composes with the GSAP parallax and the hover zoom. */
+.pl .img-cover,
+.contact-pic .img-cover { animation: kb 26s ease-in-out infinite alternate; }
+.bento > :nth-child(odd) .pl .img-cover { animation-duration: 31s; animation-delay: -12s; animation-direction: alternate-reverse; }
+@keyframes kb {
+  from { scale: 1.04; translate: -1% 0.5%; }
+  to { scale: 1.11; translate: 1% -0.5%; }
+}
+
+/* Hero rattan lamps sway from the top, like hanging lamps */
+.lamp-sway .img-cover { transform-origin: 50% 0; scale: 1.14; animation: lamp 7s ease-in-out infinite alternate; }
+@keyframes lamp {
+  from { rotate: -1.3deg; }
+  to { rotate: 1.3deg; }
+}
+
+/* Experience: experiences scroll through the empty lower half of the intro tile */
+.marquee {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-inline: calc(var(--pad) * -1);
+  container-type: size;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.marquee-run { display: flex; margin: 0; padding: 0; list-style: none; }
+.marquee-run li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(22px, 1.3vw + 1.4vh, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: rgb(251 248 243 / 0.78);
+}
+.marquee-dot {
+  width: 0.9em;
+  aspect-ratio: 396 / 300;
+  margin-inline: 0.6em;
+  background: var(--sage);
+  -webkit-mask: url(/lotus-mark.webp) no-repeat center / contain;
+  mask: url(/lotus-mark.webp) no-repeat center / contain;
+}
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+@container (max-height: 40px) { .marquee-track { visibility: hidden; } }
+@media not all and (min-width: 1024px) and (min-height: 600px) {
+  .marquee { flex: none; height: clamp(48px, 9vw, 64px); }
+}
+
+/* Off screen: pause (set by Motion.tsx) */
+[data-still] .amb,
+[data-still] .lotus::after,
+[data-still] .img-cover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .amb-petal, .lotus::after, .pl .img-cover, .contact-pic .img-cover, .lamp-sway .img-cover, .marquee-track { animation: none; }
+  .amb-petal { display: none; }
+}
+
+/* =====================================================================
+   Pond ripples
+   ===================================================================== */
+
+/* On pool water: .rp-box mirrors object-fit: cover of a centred 3:2 photo */
+.pl, .rp-host { container-type: size; }
+.rp-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+.rp {
+  position: absolute;
+  width: max(7%, 44px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: 1 0.3; /* seen at an angle, rings lie flat on the water */
+}
+.rp i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 8px rgb(255 255 255 / 0.28), inset 0 0 8px rgb(255 255 255 / 0.22);
+  opacity: 0;
+  animation: rp 7.5s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  animation-delay: calc(var(--dl) + var(--k) * 0.5s);
+}
+@keyframes rp {
+  0% { transform: scale(0.08); opacity: 0; }
+  3% { opacity: 0.8; }
+  42% { transform: scale(2.8); opacity: 0; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+/* follow the photo's own slow drift */
+.pl .rp-box { animation: kb 26s ease-in-out infinite alternate; }
+.bento > :nth-child(odd) .pl .rp-box { animation-duration: 31s; animation-delay: -12s; animation-direction: alternate-reverse; }
+
+/* Lotus on a pond: rings spread from the watermark of the dark and sage tiles */
+.lotus { --lw: min(46%, 300px); --lr: -7%; }
+.lotus--lg { --lw: min(78%, 360px); --lr: -12%; }
+.pond {
+  position: absolute;
+  right: calc(var(--lr) + var(--lw) / 2);
+  bottom: 3%;
+  width: calc(var(--lw) * 1.5);
+  aspect-ratio: 1;
+  translate: 50% 50%;
+  scale: 1 0.32;
+  z-index: -1;
+  pointer-events: none;
+}
+.pond i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: pond 9s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  animation-delay: calc(var(--k) * -2.25s);
+}
+@keyframes pond {
+  0% { transform: scale(0.12); opacity: 0; }
+  8% { opacity: 0.14; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Tap or click the hero photo: one ripple from that point */
+.tap-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.tap-rp { position: absolute; width: 220px; aspect-ratio: 1; translate: -50% -50%; scale: 1 0.38; }
+.tap-rp i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.3), inset 0 0 10px rgb(255 255 255 / 0.22);
+  animation: tap-rp 1.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.tap-rp i + i { animation-delay: 0.18s; }
+@keyframes tap-rp {
+  from { transform: scale(0.05); opacity: 0.9; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-box, .pond, .tap-layer { display: none; }
+}
+
+/* Hero WebGL water: sits exactly over the slideshow; CSS ripples step aside while it runs */
+.water-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+.hero-slides[data-gl] .water-gl { opacity: 1; }
+.hero-slides[data-gl] .rp-box,
+.hero-slides[data-gl] .tap-layer { display: none; }
+.tap-layer { z-index: 4; }
+@media (prefers-reduced-motion: reduce) { .water-gl { display: none; } }

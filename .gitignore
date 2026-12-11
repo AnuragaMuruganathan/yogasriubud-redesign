@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original downloads (source for scripts/optimize-images.mjs) and QA output
+/_originals
+/qa
+/audit
+*.log
+/scripts/*.tmp
